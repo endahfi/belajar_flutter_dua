@@ -1,8 +1,17 @@
-import 'package:belajar_flutter_dua/meet_tujuh/pages/daftar_page.dart';
+import 'package:belajar_flutter_dua/meet_delapan/catatan_provider.dart';
+import 'package:belajar_flutter_dua/meet_delapan/pages/daftar_page.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    // Provider dipasang di atas MaterialApp supaya bisa
+    // diakses dari semua halaman.
+    ChangeNotifierProvider(
+      create: (_) => CatatanProvider(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -17,10 +26,9 @@ class MyApp extends StatelessWidget {
         colorSchemeSeed: Colors.green,
         useMaterial3: true,
       ),
-      // home: HalamanUtama(),
       initialRoute: '/',
       routes: {
-        '/':(_)=> const DaftarPage(),
+        '/': (_) => const DaftarPage(),
       },
     );
   }
